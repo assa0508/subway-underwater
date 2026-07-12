@@ -1,0 +1,19 @@
+name = "subway-underwater"
+main = "src/worker/index.ts"
+compatibility_date = "2026-07-01"
+account_id = "76d2c6cf18f5c4750ad05f215690bca8"
+
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "subway-underwater-db"
+database_id = "b556b713-f430-40b3-ae76-6e104986c8b6"
+
+[triggers]
+crons = ["0 18 * * *"] # 매일 UTC 18시(KST 03시). 원본 데이터가 연 1회 내외로만 갱신되는 것으로 추정되어 시간당 수집은 의미가 없어 하루 1회로 완화했다.
+
+[vars]
+# SEOUL_API_KEY는 여기 쓰지 않는다. 로컬은 .dev.vars, 배포는 `wrangler secret put SEOUL_API_KEY` 사용.
